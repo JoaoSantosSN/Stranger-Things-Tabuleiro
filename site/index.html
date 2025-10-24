@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .carta {
+            background-image: url("img/carta.png");
+            background-position: cover;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+            height: 500px;
+            width: 350px;
+            text-align: center;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+    </style>
+
+</head>
+<body>
+    <h1 class="text-center mt-5">Stranger Things</h1>
+    <div class="container-sm d-flex flex-wrap gap-3 justify-content-center">
+        <div class="card" style="width: 15rem;">
+            <img src="img/bg-card/1.png" class="card-img-top" alt="blablabla">
+            <div class="card-body">
+                <h4 class="card-text">Nome Personagem</h4>
+              <p class="card-text">Posicao: 10</p>
+            </div>
+        </div>
+
+        <div class="card" style="width: 15rem;">
+            <img src="img/bg-card/2.png" class="card-img-top" alt="blablabla">
+            <div class="card-body">
+                <h4 class="card-text">Nome Personagem</h4>
+              <p class="card-text">Posicao: 10</p>
+            </div>
+        </div>
+
+        <div class="card" style="width: 15rem;">
+            <img src="img/bg-card/3.png" class="card-img-top" alt="blablabla">
+            <div class="card-body">
+                <h4 class="card-text">Nome Personagem</h4>
+              <p class="card-text">Posicao: 10</p>
+            </div>
+        </div>
+
+        <div class="card" style="width: 15rem;">
+            <img src="img/bg-card/4.png" class="card-img-top" alt="blablabla">
+            <div class="card-body">
+                <h4 class="card-text">Nome Personagem</h4>
+              <p class="card-text">Posicao: 10</p>
+            </div>
+        </div>
+
+        <div class="card" style="width: 15rem;">
+            <img src="img/bg-card/5.png" class="card-img-top" alt="blablabla">
+            <div class="card-body">
+                <h4 class="card-text">Nome Personagem</h4>
+              <p class="card-text">Posicao: 10</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <button class="btn btn-primary" onclick="sortear()">sortear carta</button>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="carta">
+            <h1 id="titulo"></h1>
+            <p id="texto"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+        const cartas = [
+            // Sorte
+            { titulo: "Pulinho", texto: "Avance 1 casas!" },
+            { titulo: "Canguru", texto: "Avance 3 casas!" },
+            { titulo: "Companheiro", texto: "Escolha um jogador e avance até a casa dele!" },
+            { titulo: "Inveja", texto: "Troque de lugar com o jogador da direita." },
+            { titulo: "Segunda chance", texto: "Jogue novamente!" },
+            { titulo: "Caminho Livre", texto: "Avance até a próxima casa especial!" },
+            { titulo: "Cansaço", texto: "Avance 2 casas e pule sua próxima vez!" },
+
+            // Azar
+            { titulo: "Escorreguei!", texto: "Volte 3 casas!" },
+            { titulo: "Fiquei preso!", texto: "Volte 1 casa!" },
+            { titulo: "Desisto", texto: "Fique uma rodada sem jogar!" },
+            { titulo: "Sacrificio", texto: "Troque de lugar com o jogador atrás de você!" },
+            { titulo: "Reinício", texto: "Volte ao início do tabuleiro!" },
+            { titulo: "Amnesia", texto: "Volte até a casa da sua ultima jogada." },
+            { titulo: "Quase Sorte", texto: "Volte 5 casas e jogue novamente!" }
+        ];
+
+        function sortear() {
+            const sorteio = Math.floor(Math.random() * cartas.length);
+            const resultado = cartas[sorteio];
+
+            console.log(resultado.titulo, resultado.texto)
+            
+            const overlay = document.getElementById("overlay");
+            overlay.style.display = "flex";
+
+            const titulo = document.getElementById("titulo");
+            const texto = document.getElementById("texto");
+
+            
+            titulo.textContent = resultado.titulo
+            texto.textContent = resultado.texto
+
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                overlay.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
